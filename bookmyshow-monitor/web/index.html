@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookMyShow Monitor</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>🎬 BookMyShow Monitor</h1>
+  <div class="head-actions">
+    <span id="topicInfo" class="muted"></span>
+    <button id="testBtn" class="primary">Send test notification</button>
+  </div>
+</header>
+<div id="toast" class="toast hidden"></div>
+
+<main>
+  <section class="card">
+    <h2>Add a watch</h2>
+    <form id="addForm" autocomplete="off">
+      <label class="wide">BookMyShow link (movie, cinema or seat layout)
+        <input id="url" name="url" required placeholder="https://in.bookmyshow.com/movies/hyderabad/…/buytickets/ET00…/20270105">
+      </label>
+      <div id="linkInfo" class="muted small"></div>
+      <label>Label (optional)<input name="label" maxlength="120" placeholder="Auto from the listing"></label>
+      <fieldset id="showFilters">
+        <legend>Show filters</legend>
+        <label>Date<input type="date" name="date_from"></label>
+        <label>To date (optional)<input type="date" name="date_to"></label>
+        <label><span id="nameLabel">Theatre name contains</span><input name="name" placeholder="AMB, Prasads"></label>
+        <label>Screen<input name="screens" placeholder="SCREEN 4, IMAX"></label>
+        <label>Showtime<input name="times" placeholder="18:00-22:30, 9:45 PM"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Seat filters (checks the live seat layout)</legend>
+        <label>Rows<input name="rows" placeholder="H, J-L"></label>
+        <label>Seat numbers<input name="seat_range" placeholder="8-20"></label>
+        <label>Min. consecutive seats<input name="min_consecutive" type="number" min="1" max="20" placeholder="2"></label>
+      </fieldset>
+      <div class="form-actions"><button type="submit" class="primary">Add watch</button></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Watchlist <span id="intervalInfo" class="muted small"></span></h2>
+    <div id="watches"></div>
+  </section>
+
+  <section class="card">
+    <h2>Recent alerts</h2>
+    <div id="alerts"></div>
+  </section>
+
+  <section class="card">
+    <h2>Settings</h2>
+    <form id="settingsForm" class="grid">
+      <label>Check interval (seconds)<input name="interval_seconds" type="number" min="15"></label>
+      <label>ntfy server<input name="ntfy_server" placeholder="https://ntfy.sh"></label>
+      <label>ntfy topic<input name="ntfy_topic" pattern="[A-Za-z0-9_-]{1,64}"></label>
+      <label>ntfy access token (optional)<input name="ntfy_token" type="password" autocomplete="off"></label>
+      <label>Alert priority
+        <select name="priority">
+          <option value="5">5 – urgent (max)</option><option value="4">4 – high</option>
+          <option value="3">3 – default</option>
+        </select>
+      </label>
+      <label>Notify when checks keep failing
+        <select name="notify_failures"><option value="1">Yes</option><option value="0">No</option></select>
+      </label>
+      <label>…after this many failures in a row<input name="failure_threshold" type="number" min="1"></label>
+      <div class="form-actions"><button type="submit">Save settings</button></div>
+    </form>
+    <p class="small">On your phone: install ntfy and the <b>BMS Alerts</b> companion app, open ntfy → <b>+</b> → topic
+      <code id="topicCode"></code> on server <code id="serverCode"></code> (keep <i>Instant delivery</i> on), and paste
+      the same server and topic into the companion app. Then press <b>Send test notification</b> above.</p>
+  </section>
+</main>
+
+<dialog id="editDialog">
+  <form method="dialog" id="editForm">
+    <h3>Edit watch</h3>
+    <label>Label<input name="label" maxlength="120"></label>
+    <div class="grid">
+      <label class="sf">Date<input type="date" name="date_from"></label>
+      <label class="sf">To date<input type="date" name="date_to"></label>
+      <label class="sf">Name contains<input name="name"></label>
+      <label class="sf">Screen<input name="screens"></label>
+      <label class="sf">Showtime<input name="times"></label>
+      <label>Rows<input name="rows"></label>
+      <label>Seat numbers<input name="seat_range"></label>
+      <label>Min. consecutive<input name="min_consecutive" type="number" min="1" max="20"></label>
+    </div>
+    <div class="form-actions">
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button value="save" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TEST ONLY: stands in for the real BookMyShow app (same package name) on an emulator, to verify
+     the companion's hand-off. It shows and logs the link it was opened with. Never install on a phone. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.bt.bms" android:versionCode="1" android:versionName="stub">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+    <application android:label="BMS stub (test)">
+        <activity android:name=".StubActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="in.bookmyshow.com" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

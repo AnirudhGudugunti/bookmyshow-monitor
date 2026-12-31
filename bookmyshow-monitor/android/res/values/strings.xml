@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BMS Alerts</string>
+    <string name="intro">Alerts arrive through the ntfy app (works over mobile data). This app opens the
+        BookMyShow seat layout when you tap \"Open in BookMyShow\" on an alert — even from the lock screen,
+        right after you unlock. Seat selection and payment stay with you.</string>
+    <string name="steps">Setup:\n1. Install ntfy (Play Store or F-Droid).\n2. Paste the server and topic from the
+        dashboard\'s Settings card and tap Save.\n3. Tap Copy topic &amp; open ntfy, then in ntfy tap +, paste the topic,
+        keep Instant delivery on (if shown) and Subscribe. ntfy should show \"Listening for incoming
+        notifications\" or deliver within seconds.\n4. In Android settings set ntfy\'s battery use to Unrestricted.\n5. Tap
+        Send test notification, lock the phone, tap Open in BookMyShow on the alert and unlock.</string>
+</resources>
